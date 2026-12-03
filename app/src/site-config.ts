@@ -11,7 +11,7 @@ export const HOST = 'GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, 
 // Petition per interface language. Everything else goes to the English site.
 export const PETITION_LINKS: Record<string, string> = {
   fr: 'https://lidlcrevettes.com/',
-  de: 'https://lidlgarnelen.de/',
+  de: 'https://lidlshrimp.com/', // the German site (lidlgarnelen.de) does not load
   it: 'https://lidlgamberetti.com/',
   pl: 'https://lidlkrewetki.pl/',
 };
