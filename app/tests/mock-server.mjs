@@ -28,7 +28,7 @@ if (!EMPTY) {
     ['Garnelenfreund', [['test/de-berlin-1', 35], ['test/de-hamburg-1', 20]]],
     ['Gamberetta 7', [['test/it-milano-1', 30], ['test/it-roma-1', 12]]],
     ['Krewetka_Wolna', [['test/pl-warszawa-1', 25], ['test/pl-krakow-1', 9]]],
-    ['Gamba Feliz', [['test/es-madrid-1', 16], ['test/es-barcelona-1', 14]]],
+    ['Langostino Feliz', [['test/es-madrid-1', 16], ['test/es-barcelona-1', 14]]],
     ['Prawn Pal', [['test/gb-london-1', 12], ['test/ie-dublin-1', 6]]],
     ['Zoé', [['test/be-bruxelles-1', 10], ['test/ch-geneve-1', 5]]],
     ['Mia-W', [['test/at-wien-1', 8], ['test/de-muenchen-1', 4]]],
