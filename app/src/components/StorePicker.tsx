@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { nearbyStores, searchStores, type Store } from '../lib/api';
+import { CONTACT_EMAIL } from '../site-config';
 
 export const storeLine = (s: Store) => [s.street, [s.postcode, s.city].filter(Boolean).join(' ')].filter(Boolean).join(', ');
 
@@ -160,6 +161,9 @@ export function StorePicker({ value, onChange, error }: { value: Store | null; o
         </ul>
       )}
       <span className="hint" id={`${id}-hint`}>{t('log.store_hint')}</span>
+      <span className="store-missing">
+        {t('log.store_missing')} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+      </span>
       <span className="credit store-credit">
         <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">{t('footer.osm')}</a>
         {' · '}
