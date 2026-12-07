@@ -49,6 +49,7 @@
     "store_label": "Lidl-Filiale",
     "store_placeholder": "Ort, Straße oder PLZ",
     "store_hint": "Gib deinen Ort ein.",
+    "store_missing": "Dein Lidl fehlt? Schick uns die Adresse oder einen Google-Maps-Link an",
     "searching": "Suche…",
     "use_location": "Meinen Standort nutzen",
     "locating": "Suche Filialen in deiner Nähe…",

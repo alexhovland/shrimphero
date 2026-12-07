@@ -49,6 +49,7 @@
     "store_label": "Tienda Lidl",
     "store_placeholder": "Ciudad, calle o código postal",
     "store_hint": "Escribe tu ciudad o tu pueblo.",
+    "store_missing": "¿No encuentras tu Lidl? Envía su dirección o un enlace de Google Maps a",
     "searching": "Buscando…",
     "use_location": "Usar mi ubicación",
     "locating": "Buscando tiendas cerca de ti…",

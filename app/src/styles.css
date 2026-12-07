@@ -658,6 +658,18 @@ a:hover {
   font-size: 14px;
   color: var(--muted);
 }
+/* Note under the store field's hint: how to report a missing store. */
+.store-missing {
+  display: block;
+  margin-top: var(--s1);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.store-missing a {
+  color: inherit;
+  text-decoration: underline;
+}
 /* Store data credits, one line under the store field's hint. */
 .store-credit {
   display: block;
