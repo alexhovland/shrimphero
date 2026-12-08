@@ -186,7 +186,7 @@
     "sources": "Źródła",
     "source_europe": "Rethink Priorities: liczba krewetek na głównych rynkach europejskich (2026)",
     "source_germany": "Rethink Priorities: krewetki w niemieckim handlu detalicznym (2026)",
-    "credits": "Lokalizacje sklepów © współtwórcy OpenStreetMap. Mapa: OpenFreeMap, © OpenMapTiles.",
+    "credits": "Mapa: OpenFreeMap, © OpenMapTiles, © współtwórcy OpenStreetMap. Nazwy miejscowości © GeoNames.",
     "steps": "Krok po kroku: jeśli Lidl się zobowiąże, obejmie to około {s} krewetek rocznie. Szacujemy, że kampania potrzebuje do tego {n} naklejek, a akcjom w sklepach, takim jak naklejki, przypisujemy {X}% sukcesu. Jedna naklejka pomaga więc {s} × {X}% ÷ {n} = około {per} krewetkom rocznie.",
     "closing": "Akcje w sklepach, takie jak nasze, mają dużą siłę, ale są tylko częścią większego ruchu. Szacujemy, że odpowiadają za około {X}% sukcesu kampanii. To znaczy, że każda naklejka pomaga średnio około {N} krewetkom rocznie. Każda naklejka się liczy!"
   },

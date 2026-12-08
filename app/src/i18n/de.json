@@ -175,7 +175,7 @@
     "sources": "Quellen",
     "source_europe": "Rethink Priorities: Zahl der Garnelen in großen europäischen Märkten (2026)",
     "source_germany": "Rethink Priorities: Garnelen im deutschen Einzelhandel (2026)",
-    "credits": "Filialstandorte © OpenStreetMap-Mitwirkende. Karte von OpenFreeMap, © OpenMapTiles.",
+    "credits": "Karte von OpenFreeMap, © OpenMapTiles, © OpenStreetMap-Mitwirkende. Ortsnamen © GeoNames.",
     "steps": "Schritt für Schritt: Wenn Lidl sich verpflichtet, deckt diese Zusage etwa {s} Garnelen pro Jahr ab. Wir schätzen, dass die Kampagne dafür {n} Aufkleber braucht, und rechnen Aktionen in Filialen wie Aufklebern {X} % des Erfolgs zu. Ein Aufkleber hilft also {s} × {X} % ÷ {n} = etwa {per} Garnelen pro Jahr.",
     "closing": "Aktionen im Laden wie unsere sind wirkungsvoll, aber sie sind nur ein Teil einer größeren Bewegung. Wir schätzen, dass sie etwa {X} % zum Erfolg der Kampagne beitragen. Das heißt, jeder Sticker hilft im Schnitt etwa {N} Garnelen pro Jahr. Jeder Sticker zählt!"
   },

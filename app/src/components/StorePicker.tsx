@@ -168,8 +168,6 @@ export function StorePicker({ value, onChange, error }: { value: Store | null; o
         {t('log.store_missing')} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
       </span>
       <span className="credit store-credit">
-        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">{t('footer.osm')}</a>
-        {' · '}
         <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">© GeoNames</a>
       </span>
       <span className="hint" id={`${id}-status`} role="status">{message}</span>

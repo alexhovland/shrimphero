@@ -175,7 +175,7 @@
     "sources": "Fuentes",
     "source_europe": "Rethink Priorities: el número de langostinos en los grandes mercados europeos (2026)",
     "source_germany": "Rethink Priorities: los langostinos en la distribución alemana (2026)",
-    "credits": "Ubicación de las tiendas © colaboradores de OpenStreetMap. Mapa de OpenFreeMap, © OpenMapTiles.",
+    "credits": "Mapa de OpenFreeMap, © OpenMapTiles, © colaboradores de OpenStreetMap. Nombres de lugares © GeoNames.",
     "steps": "Paso a paso: si Lidl se compromete, su promesa cubriría unos {s} langostinos al año. Estimamos que la campaña necesita {n} pegatinas para lograrlo, y atribuimos el {X} % del éxito a las acciones en tienda como las pegatinas. Así, cada pegatina ayuda a {s} × {X} % ÷ {n} = unos {per} langostinos al año.",
     "closing": "Las acciones en tienda como las nuestras son potentes, pero son solo una parte de un movimiento más grande. Estimamos que suponen cerca del {X} % del éxito de la campaña. Eso significa que cada pegatina ayuda, de media, a unos {N} langostinos al año. ¡Cada pegatina cuenta!"
   },

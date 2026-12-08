@@ -175,7 +175,7 @@
     "sources": "Sources",
     "source_europe": "Rethink Priorities : le nombre de crevettes sur les grands marchés européens (2026)",
     "source_germany": "Rethink Priorities : les crevettes dans la grande distribution allemande (2026)",
-    "credits": "Emplacements des magasins © les contributeurs d'OpenStreetMap. Carte OpenFreeMap, © OpenMapTiles.",
+    "credits": "Carte OpenFreeMap, © OpenMapTiles, © les contributeurs d'OpenStreetMap. Noms de lieux © GeoNames.",
     "steps": "Étape par étape : si Lidl s'engage, sa promesse couvrirait environ {s} crevettes par an. Nous estimons que la campagne a besoin de {n} autocollants pour y arriver, et nous attribuons {X} % du succès aux actions en magasin comme les autocollants. Un autocollant aide donc {s} × {X} % ÷ {n} = environ {per} crevettes par an.",
     "closing": "Les actions en magasin comme les nôtres sont puissantes, mais elles ne sont qu'une partie d'un mouvement plus large. Nous estimons qu'elles représentent environ {X} % du succès de la campagne. Cela veut dire que chaque autocollant aide en moyenne environ {N} crevettes par an. Chaque autocollant compte !"
   },

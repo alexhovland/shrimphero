@@ -175,7 +175,7 @@
     "sources": "Fonti",
     "source_europe": "Rethink Priorities: il numero di gamberetti nei principali mercati europei (2026)",
     "source_germany": "Rethink Priorities: i gamberetti nella grande distribuzione tedesca (2026)",
-    "credits": "Posizioni dei negozi © contributori di OpenStreetMap. Mappa di OpenFreeMap, © OpenMapTiles.",
+    "credits": "Mappa di OpenFreeMap, © OpenMapTiles, © contributori di OpenStreetMap. Nomi dei luoghi © GeoNames.",
     "steps": "Passo per passo: se Lidl si impegna, la sua promessa coprirebbe circa {s} gamberetti all'anno. Stimiamo che alla campagna servano {n} adesivi per arrivarci, e attribuiamo alle azioni nei negozi, come gli adesivi, il {X}% del successo. Quindi un adesivo aiuta {s} × {X}% ÷ {n} = circa {per} gamberetti all'anno.",
     "closing": "Le azioni nei negozi come le nostre sono potenti, ma sono solo una parte di un movimento più grande. Stimiamo che contino per circa il {X}% del successo della campagna. Vuol dire che ogni adesivo aiuta in media circa {N} gamberi all'anno. Ogni adesivo conta!"
   },

@@ -175,7 +175,7 @@
     "sources": "Sources",
     "source_europe": "Rethink Priorities: the number of shrimp in major European markets (2026)",
     "source_germany": "Rethink Priorities: shrimp in the German retail market (2026)",
-    "credits": "Store locations © OpenStreetMap contributors. Map by OpenFreeMap, © OpenMapTiles.",
+    "credits": "Map by OpenFreeMap, © OpenMapTiles, © OpenStreetMap contributors. Place names © GeoNames.",
     "steps": "Step by step: if Lidl commits, its promise would cover about {s} shrimp a year. We estimate the campaign needs {n} stickers to get there, and we give store actions like stickers {X}% of the credit for the success. So one sticker helps {s} × {X}% ÷ {n} = about {per} shrimp a year.",
     "closing": "Store actions like ours are powerful, but they're one part of a larger movement. We estimate they account for about {X}% of the campaign's success. That means each sticker helps about {N} shrimp per year, on average. Every sticker counts!"
   },

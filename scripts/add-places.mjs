@@ -1,9 +1,10 @@
 // Adds town and village names to supabase/seed/stores.csv, so people can find a store
 // by typing their town or village.
 //
-// Many shops in OpenStreetMap have coordinates but no city. For those, this fills in
-// the nearest inhabited place. It also writes an "area" column: the towns and villages
-// for which this store is one of the 3 nearest Lidl shops (within 20 km).
+// It fixes the spelling of a town written in capitals or without hyphens ("ST VALERY SUR SOMME"
+// becomes "Saint-Valery-sur-Somme"), fills in the nearest inhabited place for a store with no
+// town, and writes an "area" column: the towns and villages for which this store is one of the
+// 3 nearest Lidl shops (within 20 km).
 //
 // Place names come from GeoNames (https://www.geonames.org/), CC BY 4.0.
 // It reads the per-country dumps (<CC>.txt from https://download.geonames.org/export/dump/<CC>.zip)
@@ -25,6 +26,7 @@ const COUNTRIES = ['FR', 'DE', 'IT', 'PL', 'ES', 'GB', 'IE', 'BE', 'CH', 'AT'];
 const NEAREST = 3; // each place is listed on its 3 nearest stores
 const AREA_KM = 20; // ... if they are within 20 km
 const CITY_KM = 5; // a store with no city gets the nearest inhabited place within 5 km
+const SPELL_KM = 15; // a town's spelling is taken from a place of the same name this close
 // Populated places, without historical, abandoned, destroyed or sub-city sections.
 const SKIP_CODES = new Set(['PPLH', 'PPLQ', 'PPLW', 'PPLCH', 'PPLX']);
 
@@ -47,6 +49,9 @@ function parseCsv(text) {
   return rows;
 }
 const csvCell = (v) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+// "St Valery sur Somme" and "Saint-Valery-sur-Somme" give the same key.
+const nameKey = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/\bsainte\b/g, 'ste').replace(/\bsaint\b/g, 'st').replace(/[^a-z0-9]/g, '');
 
 // ---- distance and a simple grid index ----
 const CELL = 0.25; // degrees
@@ -122,7 +127,18 @@ async function main() {
   }
   const placeGrid = makeGrid(places);
 
-  // 1. Fill in a missing city: the nearest place with people living there, else the nearest place.
+  // 1. Spell the town as GeoNames does, when a place of that name is close by.
+  let spelled = 0;
+  for (const s of stores) {
+    if (!s.row.city) continue;
+    const k = nameKey(s.row.city);
+    const same = near(placeGrid, s.lat, s.lng, SPELL_KM).find(([, p]) => nameKey(p.name) === k)?.[1];
+    // Only for plain spellings: "Zürich" is not changed to "Zurich".
+    const plain = !/[^\x00-\x7F]/.test(s.row.city) && !s.row.city.includes('-');
+    if (same && same.name !== s.row.city && (plain || s.row.city === s.row.city.toUpperCase())) { s.row.city = same.name; spelled++; }
+  }
+
+  // 2. Fill in a missing city: the nearest place with people living there, else the nearest place.
   let filled = 0;
   for (const s of stores) {
     if (s.row.city) continue;
@@ -131,7 +147,7 @@ async function main() {
     if (best) { s.row.city = best.name; filled++; }
   }
 
-  // 2. List each place on its nearest stores.
+  // 3. List each place on its nearest stores.
   for (const p of places) {
     for (const [, s] of near(storeGrid, p.lat, p.lng, AREA_KM).slice(0, NEAREST)) s.area.push(p.name);
   }
@@ -147,7 +163,7 @@ async function main() {
   }
   await writeFile(FILE, lines.join('\n') + '\n');
   const withArea = stores.filter((s) => s.row.area).length;
-  console.log(`Filled in ${filled} missing cities. ${withArea} of ${stores.length} stores have nearby place names.`);
+  console.log(`Fixed the spelling of ${spelled} towns. Filled in ${filled} missing towns. ${withArea} of ${stores.length} stores have nearby place names.`);
 }
 
 main().catch((e) => {
