@@ -3,7 +3,10 @@ import { useI18n } from '../i18n';
 import { nearbyStores, searchStores, type Store } from '../lib/api';
 import { CONTACT_EMAIL } from '../site-config';
 
-export const storeLine = (s: Store) => [s.street, [s.postcode, s.city].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+export const storeLine = (s: Store) => [s.street, s.district, [s.postcode, s.city].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+// In the picker the street comes first, in bold: it is what tells two stores in one town apart.
+export const storeTitle = (s: Store) => s.street || s.city || s.name || 'Lidl';
+export const storePlace = (s: Store) => [s.district, [s.postcode, s.city].filter(Boolean).join(' ')].filter(Boolean).join(', ');
 
 // Search the Lidl list by city, street or postcode, or by location.
 // Follows the ARIA combobox pattern so it works with a keyboard and screen readers.
@@ -77,8 +80,8 @@ export function StorePicker({ value, onChange, error }: { value: Store | null; o
         <span className="label" id={`${id}-label`}>{t('log.store_label')}</span>
         <div className="store-picked" aria-labelledby={`${id}-label`}>
           <div>
-            <strong>{value.city || value.name || 'Lidl'}</strong>
-            <span>{storeLine(value)}</span>
+            <strong>{storeTitle(value)}</strong>
+            <span>{storePlace(value)}</span>
           </div>
           <button type="button" className="btn btn--outline btn--small" onClick={() => onChange(null)}>
             {t('log.change_store')}
@@ -151,10 +154,10 @@ export function StorePicker({ value, onChange, error }: { value: Store | null; o
                 onClick={() => pick(s)}
               >
                 <strong>
-                  {s.city || s.name}
+                  {storeTitle(s)}
                   {s.km != null ? ` · ${t('log.km', { km: Number(s.km).toLocaleString(lang, { maximumFractionDigits: 1 }) })}` : ''}
                 </strong>
-                <span>{storeLine(s)}</span>
+                <span>{storePlace(s)}</span>
               </button>
             </li>
           ))}
