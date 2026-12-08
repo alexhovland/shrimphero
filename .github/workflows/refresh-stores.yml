@@ -1,6 +1,7 @@
 # Downloads the Lidl store list from OpenStreetMap and saves it as
 # supabase/seed/stores.csv in this repository. Run it by hand:
-# Actions tab > "Refresh Lidl stores" > Run workflow. Takes about 5 minutes.
+# Actions tab > "Refresh Lidl stores" > Run workflow. Takes 20 to 60 minutes.
+# The run page shows a table: stores per country and how many have a full address.
 name: Refresh Lidl stores
 
 on:
@@ -12,7 +13,7 @@ permissions:
 jobs:
   stores:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v5
 
@@ -39,7 +40,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add supabase/seed/stores.csv
+          git add supabase/seed/stores.csv supabase/seed/stores-report.md
           if git diff --cached --quiet; then
             echo "The store list has not changed."
           else
@@ -51,4 +52,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: stores-csv
-          path: supabase/seed/stores.csv
+          path: |
+            supabase/seed/stores.csv
+            supabase/seed/stores-report.md

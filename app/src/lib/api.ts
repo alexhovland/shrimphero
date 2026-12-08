@@ -1,7 +1,7 @@
 import { getSupabase, SUPABASE_KEY, SUPABASE_URL } from './supabase';
 
 export type Totals = { total_stickers: number; shrimp_helped: number; shrimp_per_sticker: number };
-export type Store = { id: string; name: string; street: string | null; city: string | null; postcode: string | null; country: string; km?: number };
+export type Store = { id: string; name: string; street: string | null; city: string | null; postcode: string | null; country: string; district?: string | null; km?: number };
 export type LeaderRow = { rank: number; nickname: string; total: number };
 export type MyRank = { rank: number | null; total: number; nickname: string };
 export type MapRow = { store_id: string; lat: number; lng: number; street: string | null; city: string | null; total: number };
