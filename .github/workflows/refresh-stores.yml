@@ -1,6 +1,6 @@
 # Downloads the Lidl store list from OpenStreetMap and saves it as
 # supabase/seed/stores.csv in this repository. Run it by hand:
-# Actions tab > "Refresh Lidl stores" > Run workflow. Takes 20 to 60 minutes.
+# Actions tab > "Refresh Lidl stores" > Run workflow. Takes about 1 to 2 hours.
 # The run page shows a table: stores per country and how many have a full address.
 name: Refresh Lidl stores
 
@@ -13,7 +13,7 @@ permissions:
 jobs:
   stores:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v5
 
