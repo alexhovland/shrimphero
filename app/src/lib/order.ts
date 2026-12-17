@@ -1,8 +1,19 @@
-import { ORDER_FORM_ID_DEFAULT, ORDER_FORM_IDS } from '../site-config';
+import { ORDER_FORM_ID_DEFAULT, ORDER_FORM_IDS, ORDERS_PAUSED } from '../site-config';
 import { safeStorage } from './format';
 
 export const TALLY_ORIGIN = 'https://tally.so';
 const VALID_ID = /^[A-Za-z0-9]{4,20}$/;
+
+// True while sticker orders are paused (ORDERS_PAUSED in site-config.ts).
+export function ordersPaused(): boolean {
+  // Test builds only (npm run test:e2e): the tests can turn the pause on ('1') or off ('0').
+  // In the real build this branch is removed, because the mode is known at build time.
+  if (import.meta.env.MODE === 'test') {
+    const test = safeStorage('shrimphero-test-orders-paused');
+    if (test !== null) return test === '1';
+  }
+  return ORDERS_PAUSED;
+}
 
 export type OrderForm = {
   embed: string; // shown in the iframe on the Order stickers page

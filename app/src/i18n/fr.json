@@ -204,7 +204,8 @@
     "host": "Hébergé par {host}."
   },
   "footer": { "about": "Comment on compte", "privacy": "Confidentialité et mentions légales", "stickers": "Commander des autocollants", "osm": "© les contributeurs d'OpenStreetMap" },
-  "common": { "loading": "Chargement…", "yes": "Oui", "no": "Non", "cancel": "Annuler", "new_tab": "(s'ouvre dans un nouvel onglet)", "retry": "Réessayer" },
+  "pause": { "title": "Shrimpmas, c'est emballé 🎁🦐", "body": "Toutes les commandes sont arrivées. Place au collage ! Indiquez sur la carte où vous êtes passé." },
+  "common": { "loading": "Chargement…", "yes": "Oui", "no": "Non", "cancel": "Annuler", "new_tab": "(s'ouvre dans un nouvel onglet)", "retry": "Réessayer", "close": "Fermer" },
   "errors": {
     "nickname_too_short": "Pseudo trop court : 3 caractères minimum.",
     "nickname_too_long": "Pseudo trop long : 20 caractères maximum.",

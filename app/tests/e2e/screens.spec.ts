@@ -36,9 +36,119 @@ for (const size of SIZES) {
 }
 
 // The order form (Tally). Test builds only: "shrimphero-test-order-form" sets the
-// form id ('' = no form; see src/lib/order.ts). tally.so itself is a stand-in page.
+// form id ('' = no form) and "shrimphero-test-orders-paused" turns the pause on ('1')
+// or off ('0'); see src/lib/order.ts. tally.so itself is a stand-in page.
+// setFormId also turns the pause off: these tests are about open ordering.
 const setFormId = (page: Page, id: string) =>
-  page.addInitScript((v) => localStorage.setItem('shrimphero-test-order-form', v), id);
+  page.addInitScript((v) => {
+    localStorage.setItem('shrimphero-test-orders-paused', '0');
+    localStorage.setItem('shrimphero-test-order-form', v);
+  }, id);
+const setPaused = (page: Page) =>
+  page.addInitScript(() => {
+    localStorage.setItem('shrimphero-test-orders-paused', '1');
+    localStorage.setItem('shrimphero-test-order-form', 'TestForm1');
+  });
+const watchTally = (page: Page) => {
+  const tally: string[] = [];
+  page.on('request', (r) => {
+    if (r.url().startsWith('https://tally.so/')) tally.push(r.url());
+  });
+  return tally;
+};
+const axeSerious = async (page: Page) => {
+  const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
+  return r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id);
+};
+
+test.describe('Orders paused', () => {
+  test.use({ locale: 'en-GB', viewport: { width: 390, height: 844 }, isMobile: true, reducedMotion: 'reduce' });
+
+  test('Home: "Order stickers" opens the popup; Esc and Close close it and focus goes back', async ({ page }) => {
+    await setPaused(page);
+    const tally = watchTally(page);
+    await page.goto('./#/');
+    const order = page.getByRole('button', { name: 'Order stickers' });
+    const dialog = page.getByRole('dialog', { name: 'Shrimpmas is all wrapped up 🎁🦐' });
+
+    await order.click();
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText('All orders have been received.');
+    await expect(dialog.getByRole('link', { name: 'I stuck stickers' })).toBeFocused();
+    expect(await axeSerious(page)).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await expect(order).toBeFocused();
+    await expect(page).toHaveURL(/#\/$/);
+
+    await order.click();
+    await dialog.getByRole('button', { name: 'Close' }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(order).toBeFocused();
+
+    // Step 1 of "How it works" opens it too.
+    const step1 = page.getByRole('button', { name: 'Order free stickers. We post them to you.' });
+    await step1.click();
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(step1).toBeFocused();
+
+    // The yellow button goes to Log.
+    await order.click();
+    await dialog.getByRole('link', { name: 'I stuck stickers' }).click();
+    await expect(page).toHaveURL(/#\/log$/);
+    await expect(dialog).toHaveCount(0);
+    expect(tally).toEqual([]);
+  });
+
+  test('the footer has no Order stickers link', async ({ page }) => {
+    await setPaused(page);
+    await page.goto('./#/');
+    await expect(page.locator('footer a[href="#/stickers"]')).toHaveCount(0);
+    await expect(page.locator('a[href="#/stickers"]')).toHaveCount(0);
+  });
+
+  test('#/stickers: the button is grayed out, opens the popup and never loads the form', async ({ page }) => {
+    await setPaused(page);
+    const tally = watchTally(page);
+    await page.goto('./#/stickers');
+    await expect(page.getByRole('heading', { level: 1, name: 'Order stickers' })).toBeVisible();
+    const button = page.getByRole('button', { name: 'Fill in the order form' });
+    await expect(button).toHaveAttribute('aria-disabled', 'true');
+    await expect(button).not.toHaveAttribute('disabled');
+    await expect(page.getByRole('link', { name: /Open the form in a new tab/ })).toHaveCount(0);
+    await expect(page.locator('main a[href*="tally.so"]')).toHaveCount(0);
+
+    // Playwright will not click an aria-disabled element, but browsers do: by keyboard,
+    // then a click that skips Playwright's "enabled" check.
+    const dialog = page.getByRole('dialog', { name: 'Shrimpmas is all wrapped up 🎁🦐' });
+    await button.focus();
+    await page.keyboard.press('Enter');
+    await expect(dialog).toBeVisible();
+    expect(await axeSerious(page)).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(button).toBeFocused();
+
+    await button.click({ force: true });
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole('button', { name: 'Close' }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(button).toBeFocused();
+    await expect(page.locator('main iframe')).toHaveCount(0);
+    await page.waitForLoadState('networkidle');
+    expect(tally).toEqual([]);
+  });
+
+  test('the popup is translated (French)', async ({ page }) => {
+    await setPaused(page);
+    await page.addInitScript(() => localStorage.setItem('shrimphero-lang', 'fr'));
+    await page.goto('./#/');
+    await page.locator('.hero .btn--outline').click();
+    const dialog = page.getByRole('dialog', { name: "Shrimpmas, c'est emballé 🎁🦐" });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Fermer' })).toBeVisible();
+  });
+});
 
 test.describe('Get stickers', () => {
   test.use({ locale: 'en-GB', viewport: { width: 390, height: 844 }, isMobile: true });

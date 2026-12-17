@@ -1,5 +1,5 @@
 import { useI18n } from '../i18n';
-import { orderFormFor } from '../lib/order';
+import { orderFormFor, ordersPaused } from '../lib/order';
 import { OrderForm } from '../components/OrderForm';
 
 const STEPS = [1, 2, 3];
@@ -8,9 +8,12 @@ const STEPS = [1, 2, 3];
 // team's form on Tally, shown on this page after a tap (or opened in a new tab).
 // Nothing typed in the form reaches this site.
 // No sticker image on purpose: the sticker shows a shrimp on ice.
+// While orders are paused (site-config.ts) the form is never loaded: its button is
+// grayed out and opens a short note instead.
 export default function Stickers() {
   const { t, lang } = useI18n();
-  const form = orderFormFor(lang);
+  const paused = ordersPaused();
+  const form = paused ? null : orderFormFor(lang);
 
   return (
     <section className="block block--cream" aria-labelledby="st-title">
@@ -25,7 +28,7 @@ export default function Stickers() {
           ))}
         </ol>
         <p className="promise">{t('stickers.promise')}</p>
-        {form ? <OrderForm form={form} /> : <p className="order-soon">{t('stickers.soon')}</p>}
+        {form || paused ? <OrderForm form={form} /> : <p className="order-soon">{t('stickers.soon')}</p>}
         <p className="where"><strong>{t('stickers.where')}</strong></p>
       </div>
     </section>

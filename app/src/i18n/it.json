@@ -204,7 +204,8 @@
     "host": "Ospitato da {host}."
   },
   "footer": { "about": "Come contiamo", "privacy": "Privacy e note legali", "stickers": "Ordina gli adesivi", "osm": "© contributori di OpenStreetMap" },
-  "common": { "loading": "Caricamento…", "yes": "Sì", "no": "No", "cancel": "Annulla", "new_tab": "(si apre in una nuova scheda)", "retry": "Riprova" },
+  "pause": { "title": "Shrimpmas è impacchettato 🎁🦐", "body": "Tutti gli ordini sono arrivati. Ora tocca attaccarli! Segna sulla mappa dove sei stato." },
+  "common": { "loading": "Caricamento…", "yes": "Sì", "no": "No", "cancel": "Annulla", "new_tab": "(si apre in una nuova scheda)", "retry": "Riprova", "close": "Chiudi" },
   "errors": {
     "nickname_too_short": "Nickname troppo corto: minimo 3 caratteri.",
     "nickname_too_long": "Nickname troppo lungo: massimo 20 caratteri.",

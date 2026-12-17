@@ -9,8 +9,11 @@ const frameHeight = (page: Page) =>
   page.locator('main iframe').evaluate((f) => Math.round(f.getBoundingClientRect().height));
 
 async function openForm(page: Page) {
-  // Test builds only: a form id for the stand-in (see src/lib/order.ts).
-  await page.addInitScript(() => localStorage.setItem('shrimphero-test-order-form', 'TestForm1'));
+  // Test builds only: orders open, and a form id for the stand-in (see src/lib/order.ts).
+  await page.addInitScript(() => {
+    localStorage.setItem('shrimphero-test-orders-paused', '0');
+    localStorage.setItem('shrimphero-test-order-form', 'TestForm1');
+  });
   await page.goto('./#/stickers');
   await page.getByRole('button', { name: 'Fill in the order form' }).click();
   await page.locator('main iframe').waitFor();

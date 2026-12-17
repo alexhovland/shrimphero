@@ -4,6 +4,7 @@ import { TALLY_ORIGIN, type OrderForm as Form } from '../lib/order';
 import { prefersReducedMotion } from '../lib/motion';
 import { href } from '../lib/router';
 import { countEvent } from '../lib/stats';
+import { usePausePopup } from './PausePopup';
 
 const QUESTIONS = [1, 2, 3, 4, 5, 6, 7];
 const LOAD_TIMEOUT = 12_000;
@@ -21,8 +22,11 @@ function isSubmitted(data: unknown): boolean {
 
 // The sticker order form (Tally) inside the Order stickers page. Nothing is loaded
 // from Tally until the visitor taps the button; a plain new-tab link is always there.
-export function OrderForm({ form }: { form: Form }) {
+// form null: orders are paused. The button is grayed out and opens the "orders are
+// paused" popup, and there is no form and no new-tab link.
+export function OrderForm({ form }: { form: Form | null }) {
   const { t, lang } = useI18n();
+  const pause = usePausePopup();
   const [open, setOpen] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -110,7 +114,7 @@ export function OrderForm({ form }: { form: Form }) {
     setFailed(false);
   };
 
-  const newTab = (text: string) => (
+  const newTab = (text: string) => form && (
     <a href={form.share} target="_blank" rel="noopener noreferrer">
       {text}
       <span className="sr-only"> {t('common.new_tab')}</span>
@@ -134,7 +138,12 @@ export function OrderForm({ form }: { form: Form }) {
         </div>
       )}
 
-      {!open ? (
+      {!form ? (
+        // Not a real disabled button: it can still be tapped, to say why it is gray.
+        <button type="button" className="btn btn--block btn--main btn--paused" aria-disabled="true" aria-haspopup="dialog" onClick={pause.open}>
+          {t('stickers.open_form')}
+        </button>
+      ) : !open ? (
         <button type="button" className="btn btn--yellow btn--block btn--main" onClick={start}>
           {t('stickers.open_form')}
         </button>
@@ -164,8 +173,9 @@ export function OrderForm({ form }: { form: Form }) {
         </div>
       )}
 
-      <p className="new-tab-link">{newTab(t('stickers.open_new_tab'))}</p>
+      {form && <p className="new-tab-link">{newTab(t('stickers.open_new_tab'))}</p>}
       <p className="hint">{t('stickers.tally_note')}</p>
+      {pause.popup}
     </section>
   );
 }
