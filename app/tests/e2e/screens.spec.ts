@@ -71,7 +71,12 @@ test.describe('Orders paused', () => {
     const order = page.getByRole('button', { name: 'Order stickers' });
     const dialog = page.getByRole('dialog', { name: 'Shrimpmas is all wrapped up 🎁🦐' });
 
-    await order.click();
+    // Grayed out but tappable. Playwright will not click an aria-disabled element, but
+    // browsers do, so these clicks skip Playwright's "enabled" check.
+    await expect(order).toHaveAttribute('aria-disabled', 'true');
+    await expect(order).not.toHaveAttribute('disabled');
+    await expect(order).toHaveClass(/btn--paused/);
+    await order.click({ force: true });
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText('All orders have been received.');
     await expect(dialog.getByRole('link', { name: 'I stuck stickers' })).toBeFocused();
@@ -81,7 +86,7 @@ test.describe('Orders paused', () => {
     await expect(order).toBeFocused();
     await expect(page).toHaveURL(/#\/$/);
 
-    await order.click();
+    await order.click({ force: true });
     await dialog.getByRole('button', { name: 'Close' }).click();
     await expect(dialog).toHaveCount(0);
     await expect(order).toBeFocused();
@@ -94,7 +99,7 @@ test.describe('Orders paused', () => {
     await expect(step1).toBeFocused();
 
     // The yellow button goes to Log.
-    await order.click();
+    await order.click({ force: true });
     await dialog.getByRole('link', { name: 'I stuck stickers' }).click();
     await expect(page).toHaveURL(/#\/log$/);
     await expect(dialog).toHaveCount(0);
@@ -143,7 +148,7 @@ test.describe('Orders paused', () => {
     await setPaused(page);
     await page.addInitScript(() => localStorage.setItem('shrimphero-lang', 'fr'));
     await page.goto('./#/');
-    await page.locator('.hero .btn--outline').click();
+    await page.locator('.hero .btn--paused').click({ force: true });
     const dialog = page.getByRole('dialog', { name: "Shrimpmas, c'est emballé 🎁🦐" });
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole('button', { name: 'Fermer' })).toBeVisible();

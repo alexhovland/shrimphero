@@ -54,7 +54,8 @@ export default function Home() {
           <div className="actions">
             <a className="btn btn--yellow" href={href('/log')}>{t('home.cta_log')}</a>
             {paused ? (
-              <button type="button" className="btn btn--outline" aria-haspopup="dialog" onClick={pause.open}>
+              // Grayed out like the order button on #/stickers, but still tappable: it says why.
+              <button type="button" className="btn btn--paused" aria-disabled="true" aria-haspopup="dialog" onClick={pause.open}>
                 {t('home.cta_get')}
               </button>
             ) : (
