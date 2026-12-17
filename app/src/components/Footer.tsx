@@ -1,5 +1,6 @@
 import { useI18n } from '../i18n';
 import { href } from '../lib/router';
+import { ordersPaused } from '../lib/order';
 
 export function Footer() {
   const { t } = useI18n();
@@ -7,7 +8,8 @@ export function Footer() {
     <footer className="site-footer block block--ink">
       <div className="wrap">
         <ul>
-          <li><a href={href('/stickers')}>{t('footer.stickers')}</a></li>
+          {/* While orders are paused, #/stickers is only reachable by its direct link. */}
+          {!ordersPaused() && <li><a href={href('/stickers')}>{t('footer.stickers')}</a></li>}
           <li><a href={href('/about')}>{t('footer.about')}</a></li>
           <li><a href={href('/privacy')}>{t('footer.privacy')}</a></li>
         </ul>

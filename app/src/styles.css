@@ -380,6 +380,17 @@ a:hover {
   opacity: 0.6;
   transform: none;
 }
+/* Looks disabled but can still be tapped (aria-disabled), e.g. the order button while
+   orders are paused: a tap explains why. Gray text on gray: 5.1:1. */
+.btn--paused,
+.btn--paused:hover,
+.btn.btn--paused:active {
+  background: #dcd8cf;
+  color: var(--muted);
+  border-color: #b4b0a6;
+  cursor: not-allowed;
+  transform: none;
+}
 .btn--yellow {
   background: var(--yellow);
   color: var(--ink);
@@ -438,6 +449,59 @@ a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
+}
+/* A button inside running text that reads like the links around it. */
+.link-button--inline {
+  display: inline;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  text-align: inherit;
+}
+
+/* ---------- Popup ---------- */
+
+/* A cream card over the dimmed page (native <dialog>, opened with showModal). The
+   dialog itself has no padding, so a tap on it (not the card) is a tap outside. */
+.pause-popup {
+  width: min(440px, calc(100% - 2 * var(--s4)));
+  max-height: calc(100% - 2 * var(--s4));
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--cream);
+  color: var(--ink);
+  outline: 4px solid var(--white);
+  overflow: auto;
+}
+.pause-popup::backdrop {
+  background: rgba(22, 24, 27, 0.6);
+}
+.pause-popup__card {
+  padding: var(--s6);
+}
+.pause-popup h2 {
+  font-size: clamp(24px, 6.5vw, 30px);
+}
+.pause-popup .actions {
+  margin-top: var(--s5);
+}
+.pause-popup .btn--yellow {
+  border-color: var(--ink);
+}
+@media (max-width: 400px) {
+  .pause-popup .actions .btn {
+    width: 100%;
+  }
+}
+.motion .pause-popup[open] {
+  animation: popup-in var(--slow) ease-out;
+}
+@keyframes popup-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 
 /* ---------- Home ---------- */

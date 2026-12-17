@@ -215,7 +215,8 @@
     "host": "Hosting: {host}."
   },
   "footer": { "about": "Jak liczymy", "privacy": "Prywatność i nota prawna", "stickers": "Zamów naklejki", "osm": "© współtwórcy OpenStreetMap" },
-  "common": { "loading": "Ładowanie…", "yes": "Tak", "no": "Nie", "cancel": "Anuluj", "new_tab": "(otwiera się w nowej karcie)", "retry": "Spróbuj ponownie" },
+  "pause": { "title": "Shrimpmas zapakowane 🎁🦐", "body": "Wszystkie zamówienia dotarły. Czas je nakleić! Zaznacz na mapie, gdzie byłeś." },
+  "common": { "loading": "Ładowanie…", "yes": "Tak", "no": "Nie", "cancel": "Anuluj", "new_tab": "(otwiera się w nowej karcie)", "retry": "Spróbuj ponownie", "close": "Zamknij" },
   "errors": {
     "nickname_too_short": "Pseudonim jest za krótki: minimum 3 znaki.",
     "nickname_too_long": "Pseudonim jest za długi: maksimum 20 znaków.",

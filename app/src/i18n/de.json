@@ -204,7 +204,8 @@
     "host": "Gehostet von {host}."
   },
   "footer": { "about": "So rechnen wir", "privacy": "Datenschutz und Impressum", "stickers": "Aufkleber bestellen", "osm": "© OpenStreetMap-Mitwirkende" },
-  "common": { "loading": "Wird geladen…", "yes": "Ja", "no": "Nein", "cancel": "Abbrechen", "new_tab": "(öffnet in neuem Tab)", "retry": "Noch einmal" },
+  "pause": { "title": "Shrimpmas ist eingepackt 🎁🦐", "body": "Alle Bestellungen sind eingegangen. Jetzt wird geklebt! Markiere auf der Karte, wo du warst." },
+  "common": { "loading": "Wird geladen…", "yes": "Ja", "no": "Nein", "cancel": "Abbrechen", "new_tab": "(öffnet in neuem Tab)", "retry": "Noch einmal", "close": "Schließen" },
   "errors": {
     "nickname_too_short": "Der Spitzname ist zu kurz: mindestens 3 Zeichen.",
     "nickname_too_long": "Der Spitzname ist zu lang: höchstens 20 Zeichen.",

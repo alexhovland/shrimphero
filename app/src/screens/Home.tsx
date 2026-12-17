@@ -3,14 +3,19 @@ import { useI18n } from '../i18n';
 import { getTotals, type Totals } from '../lib/api';
 import { href } from '../lib/router';
 import { petitionFor } from '../lib/petition';
+import { ordersPaused } from '../lib/order';
 import { Mascot } from '../components/Mascot';
 import { Counter } from '../components/Counter';
 import { Reveal } from '../components/Reveal';
+import { usePausePopup } from '../components/PausePopup';
 
 export default function Home() {
   const { t, lang } = useI18n();
   const [totals, setTotals] = useState<Totals | null>(null);
   const [failed, setFailed] = useState(false);
+  // While orders are paused, "Order stickers" opens a short note instead of the page.
+  const paused = ordersPaused();
+  const pause = usePausePopup();
 
   const load = () => {
     setFailed(false);
@@ -48,7 +53,14 @@ export default function Home() {
           )}
           <div className="actions">
             <a className="btn btn--yellow" href={href('/log')}>{t('home.cta_log')}</a>
-            <a className="btn btn--outline" href={href('/stickers')}>{t('home.cta_get')}</a>
+            {paused ? (
+              // Grayed out like the order button on #/stickers, but still tappable: it says why.
+              <button type="button" className="btn btn--paused" aria-disabled="true" aria-haspopup="dialog" onClick={pause.open}>
+                {t('home.cta_get')}
+              </button>
+            ) : (
+              <a className="btn btn--outline" href={href('/stickers')}>{t('home.cta_get')}</a>
+            )}
           </div>
         </div>
       </section>
@@ -74,7 +86,13 @@ export default function Home() {
           <ol className="steps">
             <li>
               <span>
-                <a href={href('/stickers')}>{t('home.step1')}</a>
+                {paused ? (
+                  <button type="button" className="link-button link-button--inline" aria-haspopup="dialog" onClick={pause.open}>
+                    {t('home.step1')}
+                  </button>
+                ) : (
+                  <a href={href('/stickers')}>{t('home.step1')}</a>
+                )}
               </span>
             </li>
             <li><span>{t('home.step2')}</span></li>
@@ -89,6 +107,7 @@ export default function Home() {
           </p>
         </div>
       </Reveal>
+      {pause.popup}
     </>
   );
 }

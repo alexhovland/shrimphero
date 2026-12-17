@@ -23,6 +23,11 @@ export const PETITION_DEFAULT = 'https://lidlshrimp.com/';
 export const ORDER_FORM_IDS: Record<string, string> = {};
 export const ORDER_FORM_ID_DEFAULT = 'EqWdEr';
 
+// Sticker orders are paused: "Order stickers" on Home opens a short note instead,
+// the footer has no Order stickers link, and #/stickers shows a grayed-out button
+// that opens the same note (the Tally form is never loaded). Set to false to reopen ordering.
+export const ORDERS_PAUSED = true;
+
 export const SOURCES = {
   europe: 'https://rethinkpriorities.org/research-area/estimating-the-number-of-shrimp-in-major-european-markets/',
   germany: 'https://rethinkpriorities.org/wp-content/uploads/2026/09/Estimating-The-Number-Of-Shrimp-In-The-German-Retail-Market.pdf',

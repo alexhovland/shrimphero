@@ -204,7 +204,8 @@
     "host": "Alojado por {host}."
   },
   "footer": { "about": "Cómo contamos", "privacy": "Privacidad y aviso legal", "stickers": "Pide pegatinas", "osm": "© colaboradores de OpenStreetMap" },
-  "common": { "loading": "Cargando…", "yes": "Sí", "no": "No", "cancel": "Cancelar", "new_tab": "(se abre en una pestaña nueva)", "retry": "Reintentar" },
+  "pause": { "title": "Shrimpmas ya está envuelto 🎁🦐", "body": "Hemos recibido todos los pedidos. ¡Ahora toca pegarlas! Marca en el mapa dónde has estado." },
+  "common": { "loading": "Cargando…", "yes": "Sí", "no": "No", "cancel": "Cancelar", "new_tab": "(se abre en una pestaña nueva)", "retry": "Reintentar", "close": "Cerrar" },
   "errors": {
     "nickname_too_short": "El apodo es demasiado corto: mínimo 3 caracteres.",
     "nickname_too_long": "El apodo es demasiado largo: máximo 20 caracteres.",

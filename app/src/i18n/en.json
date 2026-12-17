@@ -204,7 +204,8 @@
     "host": "Hosted by {host}."
   },
   "footer": { "about": "How we count", "privacy": "Privacy and imprint", "stickers": "Order stickers", "osm": "© OpenStreetMap contributors" },
-  "common": { "loading": "Loading…", "yes": "Yes", "no": "No", "cancel": "Cancel", "new_tab": "(opens in a new tab)", "retry": "Try again" },
+  "pause": { "title": "Shrimpmas is all wrapped up 🎁🦐", "body": "All orders have been received. Now it's time to stick them up. Mark on the map where you've been." },
+  "common": { "loading": "Loading…", "yes": "Yes", "no": "No", "cancel": "Cancel", "new_tab": "(opens in a new tab)", "retry": "Try again", "close": "Close" },
   "errors": {
     "nickname_too_short": "The nickname is too short: 3 characters minimum.",
     "nickname_too_long": "The nickname is too long: 20 characters maximum.",
