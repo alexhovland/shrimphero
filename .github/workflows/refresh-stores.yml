@@ -27,7 +27,7 @@ jobs:
       - name: Add town and village names (GeoNames, CC BY 4.0)
         run: |
           mkdir -p "$RUNNER_TEMP/geonames"
-          for cc in FR DE IT PL ES GB IE BE CH AT; do
+          for cc in FR DE IT PL ES GB IE BE CH AT SK CZ; do
             if curl -fsSL --retry 3 --max-time 300 -o "$RUNNER_TEMP/geonames/$cc.zip" "https://download.geonames.org/export/dump/$cc.zip"; then
               unzip -o -q "$RUNNER_TEMP/geonames/$cc.zip" "$cc.txt" -d "$RUNNER_TEMP/geonames" || echo "::warning::Could not unzip $cc"
             else

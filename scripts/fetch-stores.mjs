@@ -21,10 +21,10 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = process.env.STORES_OUT || resolve(ROOT, 'supabase/seed/stores.csv');
 const REPORT = process.env.STORES_REPORT || resolve(dirname(OUT), 'stores-report.md');
 const IDS = process.env.STORES_IDS || resolve(dirname(OUT), 'store-ids.csv');
-const COUNTRIES = ['FR', 'DE', 'IT', 'PL', 'ES', 'GB', 'IE', 'BE', 'CH', 'AT'];
+const COUNTRIES = ['FR', 'DE', 'IT', 'PL', 'ES', 'GB', 'IE', 'BE', 'CH', 'AT', 'SK', 'CZ'];
 // Lidl's own store counts (Wikipedia, September 2026; GB includes Northern Ireland).
 // Only used to spot a country that came back incomplete.
-const EXPECTED = { DE: 3287, FR: 1655, IT: 818, ES: 730, PL: 1009, GB: 1066, IE: 193, BE: 301, AT: 259, CH: 198 };
+const EXPECTED = { DE: 3287, FR: 1655, IT: 818, ES: 730, PL: 1009, GB: 1066, IE: 193, BE: 301, AT: 259, CH: 198, SK: 184, CZ: 329 };
 const MIN_SHARE = Number(process.env.STORES_MIN_SHARE ?? 0.8); // fewer than this share of EXPECTED: try an older run
 const RUNS = 'https://alltheplaces-data.openaddresses.io/runs';
 const SPIDER = 'lidl';

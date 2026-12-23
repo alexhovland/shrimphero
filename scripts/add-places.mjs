@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FILE = process.env.STORES_OUT || resolve(ROOT, 'supabase/seed/stores.csv');
 const DIR = process.env.GEONAMES_DIR;
-const COUNTRIES = ['FR', 'DE', 'IT', 'PL', 'ES', 'GB', 'IE', 'BE', 'CH', 'AT'];
+const COUNTRIES = ['FR', 'DE', 'IT', 'PL', 'ES', 'GB', 'IE', 'BE', 'CH', 'AT', 'SK', 'CZ'];
 
 const NEAREST = 3; // each place is listed on its 3 nearest stores
 const AREA_KM = 20; // ... if they are within 20 km
